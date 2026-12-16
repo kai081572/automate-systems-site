@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoMate Systems · Planbarkeit für den technischen Mittelstand</title>
-<meta name="description" content="Planbar neue Aufträge und passende Fachkräfte für inhabergeführte technische Betriebe mit 10 bis 70 Mitarbeitern. In Technikersprache statt Agenturdeutsch.">
+<title>Neue Aufträge und Fachkräfte für technische Betriebe · AutoMate Systems</title>
+<meta name="description" content="Neue Aufträge und Fachkräfte, ohne dass Sie selbst akquirieren. Für inhabergeführte technische Betriebe mit 10 bis 70 Mitarbeitern.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -31,19 +31,27 @@ nav a:not(.btn){text-decoration:none;color:var(--muted)}nav a:not(.btn):hover{co
 nav .btn{padding:11px 18px;font-size:15px}
 
 /* Hero: bleibt stehen, die naechste Ebene schiebt sich darueber */
-.hero{position:relative;height:calc(100svh - var(--h));min-height:600px;overflow:hidden;background:var(--green-d);color:#fff;display:flex;align-items:center}
+.hero{position:relative;height:calc(100svh - var(--h) - 80px);min-height:600px;overflow:hidden;background:var(--green-d);color:#fff;display:flex;align-items:center}
 .layer{position:absolute;inset:0;transform-origin:70% 100%;will-change:transform}
 .layer svg,.layer img,.layer video{width:100%;height:100%;object-fit:cover;object-position:78% 50%;display:block}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,28,20,.94) 0%,rgba(13,28,20,.82) 38%,rgba(13,28,20,.12) 72%)}
 .hero .wrap{position:relative}
 .hero .who{font-size:18px;color:var(--soft);font-weight:600;margin-bottom:18px}
-.hero h1{max-width:13ch}
-.hero .lead{color:#D6DFDA;max-width:46ch}
+.hero h1{max-width:17ch;font-size:clamp(34px,4.5vw,64px);line-height:1.05}
+.hero .lead{color:#D6DFDA;max-width:50ch}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.me img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);flex:none}
+.me p{font-size:17px;line-height:1.4;color:#D6DFDA}.me b{display:block;color:#fff;font-size:19px}
+.ref{display:block;position:relative;z-index:1;background:var(--green);color:#fff;text-decoration:none;border-top:3px solid var(--orange)}
+.ref .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 32px;min-height:77px;padding-top:14px;padding-bottom:14px}
+.ref p{color:#D6DFDA}.ref b{color:#fff}
+.ref span{flex:none}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:34px}
 .cta small{font-size:16px;color:#D6DFDA}
-.paths{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:34px;font-size:18px}
-.paths a{font-weight:600;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:2px;text-underline-offset:6px;padding:6px 0}
-.paths a:hover{color:var(--soft)}
+.paths{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:30px;font-size:17px}
+.paths a,.ref span{font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;color:#fff;border:2px solid var(--orange);border-radius:4px;padding:13px 20px;transition:background .2s,transform .1s}
+@media(hover:hover){.paths a:hover,.ref:hover span{background:var(--orange)}}
+.paths a:active,.ref:active span{background:var(--orange);transform:scale(.97)}
 
 .sec{position:relative;z-index:1;background:var(--bg);padding:120px 0}
 .sec.w{background:var(--white)}
@@ -140,7 +148,7 @@ nav .btn{padding:11px 18px;font-size:15px}
 .case h2{max-width:20ch}.case .lead{color:#D6DFDA;max-width:60ch}
 .case .tag{color:var(--soft);font-weight:600;margin-bottom:14px}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px}
-.res article{border-top:3px solid var(--soft);padding-top:22px}
+.res article{border-top:3px solid var(--orange);padding-top:22px}
 .res .num{display:flex;align-items:center;gap:18px;margin:12px 0 14px}
 .res .num b{font:800 clamp(72px,8vw,112px)/.9 Archivo,sans-serif;letter-spacing:-.04em}
 .res .num span{font-weight:600;line-height:1.35}
@@ -209,7 +217,9 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
 }
 @media(max-width:600px){
  .res{grid-template-columns:1fr;gap:40px;margin-top:40px}
- .hero{height:auto;min-height:calc(100svh - var(--h));padding:44px 0 96px}
+ .hero{height:auto;min-height:0;padding:36px 0 44px}.me{margin-bottom:20px}.me img{width:64px;height:64px}.me p{font-size:16px}
+ .paths{gap:10px}.paths a{flex:1 1 auto;text-align:center;font-size:16px;padding:13px 10px;white-space:nowrap}
+ .ref .wrap{flex-direction:column;align-items:flex-start;padding-top:18px;padding-bottom:20px}
  .lead{font-size:18.5px}.flow{grid-template-columns:1fr}
  .deck{height:450px}.sheet{padding:18px}
  .board li{grid-template-columns:1fr}
@@ -217,7 +227,8 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
  .bar.show{transform:none;visibility:visible}.bar .btn{display:block;text-align:center;padding:15px}
  footer{padding-bottom:100px}
 }
-@media(max-width:359px){.wrap{padding:0 16px}.nav{gap:12px}.logo img{height:20px}nav .btn{padding:11px 14px}.hero h1{font-size:34px}}
+@media(min-width:960px) and (max-height:780px){.hero{min-height:520px}.hero h1{font-size:clamp(34px,3.7vw,50px)}.me{margin-bottom:16px}.me img{width:60px;height:60px}.hero .lead{margin-top:14px}.hero .cta,.hero .paths{margin-top:22px}}
+@media(max-width:359px){.wrap{padding:0 16px}.nav{gap:12px}.logo img{height:20px}nav .btn{padding:11px 14px}.hero h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}html:not(.pin) .doc,html:not(.pin) .doc+.doc{position:relative;top:auto;margin:0 0 16px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -234,13 +245,15 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
  <div class="layer" data-slot="back" data-v=".16"><img src="assets/hero/halle.webp" alt="" width="2000" height="1125" fetchpriority="high"></div>
  <div class="shade"></div>
  <div class="wrap">
-  <p class="who">Für inhabergeführte Betriebe</p>
-  <h1>Planbarkeit für den technischen Mittelstand.</h1>
-  <p class="lead">Ich gewinne für Sie planbar neue Aufträge und passende Fachkräfte. In Technikersprache statt Agenturdeutsch.</p>
+  <div class="me"><img src="assets/kai-oezcan-portrait.jpg" alt="Kai Özcan" width="1000" height="1000"><p><b>Kai Özcan</b>Für inhabergeführte Betriebe</p></div>
+  <h1>Neue Aufträge und Fachkräfte, ohne dass Sie selbst akquirieren.</h1>
+  <p class="lead">Ich schreibe Ihre Wunschkunden an und finde Bewerber, die nicht in Jobbörsen suchen. Sie führen nur noch die Gespräche. In Technikersprache statt Agenturdeutsch.</p>
   <div class="cta"><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a><small>20 Minuten, unverbindlich</small></div>
   <div class="paths"><a href="#auftraege">Mir fehlen Aufträge</a><a href="#fachkraefte">Mir fehlen Fachkräfte</a></div>
  </div>
 </section>
+
+<a class="ref" href="#praxis"><div class="wrap"><p><b>Schmierer GmbH, Hersteller von Messgeräten:</b> 16 Interessenten, bisher 3 qualitative Gespräche</p><span>Referenz ansehen</span></div></a>
 
 <section class="sec w"><div class="wrap why">
  <p class="say rv">Die Arbeit läuft. Bis sie es nicht mehr tut.</p>
@@ -294,14 +307,14 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
 
 <section class="sec case" id="praxis"><div class="wrap">
  <div class="ctop">
-  <div class="rv"><p class="tag">Aus der Praxis: Schmierer GmbH</p><h2>16 Interessenten aus zwei Kampagnen.</h2><p class="lead">Die Schmierer GmbH aus Groß-Gerau baut mit rund 15 Mitarbeitern Manometer und Industriethermometer.</p></div>
+  <div class="rv"><p class="tag">Aus der Praxis: Schmierer GmbH</p><h2>16 Interessenten, bisher 3 qualitative Gespräche.</h2><p class="lead">Die Schmierer GmbH aus Groß-Gerau baut mit rund 15 Mitarbeitern Manometer und Industriethermometer. Aus zwei Kampagnen sind 16 Interessenten entstanden. Mit den vielversprechendsten laufen die ersten Gespräche, weitere sollen folgen.</p></div>
   <figure class="rv"><blockquote>„Unsere Anfragen kamen vorher fast nur über Messe und bestehende Kontakte rein — planbar war das nie. Das Setup für die Kampagne stand in wenigen Tagen, Rückfragen waren spätestens nach drei Tagen erledigt. Daraus sind <b>drei qualitative Gespräche</b> entstanden, darunter ein <b>potenzieller Distributor in Indien mit einem Projektvolumen um 50.000 Euro</b> plus laufendem Materialgeschäft. Rein auf die Investition gerechnet hat sich das mehrfach gelohnt.“</blockquote><figcaption><b>Julian Schmierer</b>Geschäftsführer Schmierer GmbH</figcaption></figure>
  </div>
  <div class="res">
   <article class="rv"><h3>Termine auf der Messe ADIPEC</h3><p class="num"><b>8</b><span>Interessenten<br>in rund 4 Wochen</span></p><p>Passende Firmen im Nahen Osten vorab persönlich angeschrieben und an den Messestand eingeladen.</p></article>
   <article class="rv"><h3>Neue Kunden in den USA</h3><p class="num"><b>8</b><span>Interessenten<br>in rund 4 Wochen</span></p><p>Händler und Anlagenbauer persönlich angeschrieben. Aufhänger war ein Online-Konfigurator, mit dem sie ihr Gerät zusammenstellen und direkt anfragen können.</p></article>
  </div>
- <p class="note rv">Stand Dezember 2026. Die Gespräche laufen noch.</p>
+ <p class="note rv">Stand Dezember 2026</p>
 </div></section>
 
 <section class="sec w" id="ablauf"><div class="wrap">
