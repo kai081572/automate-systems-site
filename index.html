@@ -1,657 +1,314 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoMate Systems · Revenue & Pipeline Recovery für den technischen Mittelstand</title>
-<meta name="description" content="Das Revenue & Pipeline Recovery System für den technischen Mittelstand: verlorene Angebote reaktivieren, inaktive Bestandskunden zurückholen und neue Zielunternehmen gezielt ansprechen.">
+<title>AutoMate Systems · Planbarkeit für den technischen Mittelstand</title>
+<meta name="description" content="Planbar neue Aufträge und passende Fachkräfte für inhabergeführte technische Betriebe mit 10 bis 70 Mitarbeitern. In Technikersprache statt Agenturdeutsch.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --bg:#F4F4EF; --paper:#FBFBF8; --ink:#20241F; --muted:#5B6158; --line:#DCDCD3;
-  --green:#1E3A2F; --green-2:#2A4D3F; --accent:#B3541E; --accent-dark:#9A4616; --accent-soft:#E7A67A;
-  --accent-ink:#fff; --on-green:#F4F4EF; --on-green-muted:#B9C5BD;
-  --tag-bg:#EADFD5; --tag-ink:#7E3A12; --tag-g-bg:#DCE7E0;
-  --r:6px; --ease:cubic-bezier(.2,.7,.2,1);
-}
+:root{--bg:#F3F4F5;--white:#fff;--ink:#141619;--muted:#58606A;--line:#DADEE2;--green:#1C3B2A;--green-d:#12281C;--orange:#C2460A;--orange-d:#A33906;--soft:#FF9257;--onm:#BCC8C1;--h:68px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,.eyebrow,.btn,.num,.kicker{font-family:Archivo,"Segoe UI",Arial,sans-serif}
-a{color:inherit}
-img{max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-section{padding:96px 0}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
-h1{font-size:clamp(36px,5.4vw,62px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h1 em{font-style:normal;color:var(--accent)}
-h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:700;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
-h3{font-size:20px;line-height:1.25;font-weight:700}
-.lead{font-size:20px;color:var(--muted);max-width:58ch;margin-top:20px}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 "Source Sans 3","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.btn,summary,.state{font-family:Archivo,"Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(38px,5.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(30px,3.9vw,52px);line-height:1.07;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:700}
+a{color:inherit}ul,ol{list-style:none}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.lead{font-size:20px;color:var(--muted);max-width:54ch;margin-top:20px}
+:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;font-size:17px;line-height:1.2;padding:17px 26px;border-radius:4px;transition:background .2s}
+.btn:hover{background:var(--orange-d)}
 
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:var(--r);border:1.5px solid var(--accent);transition:background .2s,border-color .2s,transform .2s var(--ease),box-shadow .2s}
-.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(179,84,30,.7)}
-.btn .arr{transition:transform .2s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--bg);box-shadow:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(243,244,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:var(--h);gap:24px}
+.logo img{height:24px;width:auto;display:block}
+nav{display:flex;align-items:center;gap:28px;font-size:16px}
+nav a:not(.btn){text-decoration:none;color:var(--muted)}nav a:not(.btn):hover{color:var(--ink)}
+nav .btn{padding:11px 18px;font-size:15px}
 
-/* Header */
-header{position:sticky;top:0;z-index:20;background:rgba(244,244,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
-header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -20px rgba(30,58,47,.5)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo img{height:26px;width:auto;display:block}
-nav{display:flex;align-items:center}
-nav a{font-size:15px;color:var(--muted);text-decoration:none;margin-left:28px;position:relative;transition:color .15s}
-nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
-nav a:not(.btn):hover{color:var(--ink)}
-nav a:not(.btn):hover::after{transform:scaleX(1)}
-nav .btn{padding:9px 18px;font-size:14px;color:#fff}
-.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);cursor:pointer;position:relative}
-.burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink);transition:transform .25s var(--ease),opacity .2s}
-.burger span:nth-child(1){top:14px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:26px}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:860px){
-  .burger{display:block}
-  nav{position:absolute;top:68px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:8px 20px 20px;display:none}
-  nav.open{display:flex}
-  nav a{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
-  nav a:not(.btn)::after{display:none}
-  nav .btn{margin-top:16px;justify-content:center;padding:14px 18px;font-size:16px;border-bottom:1.5px solid var(--accent)}
-}
-
-/* Hero */
-.hero{padding:76px 0 96px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 70% 80% at 78% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 70% 80% at 78% 40%,#000 0%,transparent 70%);pointer-events:none}
+/* Hero: bleibt stehen, die naechste Ebene schiebt sich darueber */
+.hero{position:relative;height:calc(100svh - var(--h));min-height:600px;overflow:hidden;background:var(--green-d);color:#fff;display:flex;align-items:center}
+.layer{position:absolute;inset:0;transform-origin:70% 100%;will-change:transform}
+.layer svg,.layer img,.layer video{width:100%;height:100%;object-fit:cover;object-position:78% 50%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,28,20,.94) 0%,rgba(13,28,20,.82) 38%,rgba(13,28,20,.12) 72%)}
 .hero .wrap{position:relative}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;list-style:none}
-.sources li{font:600 13px Archivo,sans-serif;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--green);display:flex;align-items:center;gap:8px}
-.sources i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+.hero .who{font-size:18px;color:var(--soft);font-weight:600;margin-bottom:18px}
+.hero h1{max-width:13ch}
+.hero .lead{color:#D6DFDA;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:34px}
+.cta small{font-size:16px;color:#D6DFDA}
+.paths{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:34px;font-size:18px}
+.paths a{font-weight:600;text-decoration:underline;text-decoration-color:var(--soft);text-decoration-thickness:2px;text-underline-offset:6px;padding:6px 0}
+.paths a:hover{color:var(--soft)}
 
-.board{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 60px -34px rgba(30,58,47,.55);overflow:hidden}
-.board-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--green);color:var(--on-green);font:600 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.board-head .live{display:flex;align-items:center;gap:8px;color:var(--on-green-muted);font-weight:500;text-transform:none;letter-spacing:0}
-.board-head .live i{width:8px;height:8px;border-radius:50%;background:var(--accent-soft);display:block;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(231,166,122,.6)}70%{box-shadow:0 0 0 8px rgba(231,166,122,0)}100%{box-shadow:0 0 0 0 rgba(231,166,122,0)}}
-.opp{padding:15px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;position:relative;transition:background .4s}
-.opp:first-of-type{border-top:0}
-.opp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transition:transform .4s var(--ease)}
-.opp.active{background:#F6F1EA}
-.opp.active::before{transform:scaleY(1)}
-.opp .src{font:600 11.5px Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.opp b{font-weight:600;font-size:16px;line-height:1.3}
-.opp .trg{grid-column:1/-1;font-size:14.5px;color:var(--muted);line-height:1.4}
-.opp .trg span{color:var(--accent);font-weight:600}
-.tag{display:inline-block;font:600 12px "Source Sans 3",sans-serif;padding:3px 10px;border-radius:99px;background:var(--tag-bg);color:var(--tag-ink);white-space:nowrap;grid-row:1/3;grid-column:2;transition:background .35s,color .35s,transform .35s var(--ease)}
-.tag.g{background:var(--tag-g-bg);color:var(--green)}
-.tag.done{background:var(--green);color:#fff}
-.tag.pop{transform:scale(1.1)}
-.board-foot{padding:12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-@media(max-width:940px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{padding:44px 0 72px}}
+.sec{position:relative;z-index:1;background:var(--bg);padding:120px 0}
+.sec.w{background:var(--white)}
+/* Ausgangslage */
+.say{font:700 clamp(30px,4.6vw,62px)/1.1 Archivo,sans-serif;letter-spacing:-.025em;max-width:17ch}
+.why{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.why li{padding:26px 0;border-top:1px solid var(--line)}.why li:first-child{border-top:0;padding-top:8px}
+.why li p{color:var(--muted);margin-top:4px}
 
-/* Problem */
-.problem{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-.card:hover{transform:translateY(-4px);border-color:#C9C9BD;box-shadow:0 20px 36px -28px rgba(30,58,47,.6)}
-.card p:not(.kicker):not(.num){color:var(--muted);margin-top:10px;font-size:17px}
-.kicker{font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-@media(max-width:860px){.cols3{grid-template-columns:1fr}}
+/* Szenen */
+.scene{position:relative;z-index:1;background:var(--bg);padding:96px 0;overflow-x:clip}
+.scene.w{background:var(--white)}
+.stage{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.scene.flip .stage{grid-template-columns:1.1fr 1fr}.scene.flip .txt{order:2}
+.steps{margin:34px 0}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:11px 0;position:relative}
+.n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px Archivo,sans-serif;background:var(--orange);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.steps h3{padding-top:6px;transition:color .3s}
+.steps p{color:var(--muted);padding-top:4px;max-width:46ch}
+.asm{width:100%;height:auto;display:block;color:#7A848E;overflow:visible}
+.asm text{font:600 17px "Source Sans 3",sans-serif;fill:var(--ink)}
+.part{will-change:transform}
 
-/* Sources */
-.promise{margin-top:20px;font-size:20px;color:var(--muted);max-width:60ch}
-.srcs{margin-top:56px}
-.srcrow{display:grid;grid-template-columns:90px 1fr 1fr;gap:36px;padding:44px 0;border-top:1px solid var(--line)}
-.srcrow:last-child{border-bottom:1px solid var(--line)}
-.num{font-size:56px;font-weight:800;color:var(--accent);line-height:1}
-.srcrow .en{font:600 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.srcrow h3{font-size:26px;letter-spacing:-.01em}
-.srcrow p{color:var(--muted);margin-top:12px}
-.srcrow .q{margin-top:18px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--paper);color:var(--ink);font-weight:500;border-radius:0 var(--r) var(--r) 0}
-.lbl{font:600 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
-.dash{list-style:none;display:grid;gap:9px}
-.dash li{padding-left:22px;position:relative;font-size:17px}
-.dash li::before{content:"";position:absolute;left:0;top:.74em;width:10px;height:2px;background:var(--accent)}
-.steps8{list-style:none;counter-reset:s;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.steps8 li{counter-increment:s;display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.35;padding:11px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
-.steps8 li::before{content:counter(s,decimal-leading-zero);font:700 13px Archivo,sans-serif;color:var(--accent)}
-@media(max-width:860px){.srcrow{grid-template-columns:1fr;gap:18px;padding:36px 0}.num{font-size:42px}}
-@media(max-width:480px){.steps8{grid-template-columns:1fr}}
+/* Blaetterstapel: jedes Blatt legt sich ueber das vorige, dessen Kopfzeile sichtbar bleibt */
+.pile{position:relative;height:540px;--o:54px}
+.doc{position:absolute;left:0;right:0;top:calc(var(--i)*var(--o));height:372px;background:#fff;border:1px solid #CDD2D7;border-radius:6px;overflow:hidden;box-shadow:0 -14px 34px -22px rgba(20,22,25,.45);transition:transform .75s var(--ease),opacity .4s;font-size:17.5px;line-height:1.45}
+.doc:nth-child(1){--i:0}.doc:nth-child(2){--i:1}.doc:nth-child(3){--i:2}.doc:nth-child(4){--i:3}
+.doc header{position:static;background:none;backdrop-filter:none;border:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 24px}
+.doc header b{font:700 18px Archivo,sans-serif}.doc header span{font-size:15px;color:var(--muted)}
+.doc:last-child{border-color:var(--green)}.doc:last-child header{background:var(--green);color:#fff;border-color:var(--green)}.doc:last-child header span{color:var(--onm)}
+.doc dl{display:grid;grid-template-columns:132px 1fr;padding:10px 24px}.doc dt,.doc dd{padding:10px 0}.doc dt{color:var(--muted)}.doc dd{font-weight:600}
+.doc ul{padding:8px 24px}.doc li{padding:11px 0;border-bottom:1px solid var(--line)}.doc li:last-child{border:0}.doc li b,.doc li span{display:block}.doc li span{color:var(--muted);font-size:16px}
+.doc .out b{text-decoration:line-through;color:var(--muted)}
+.doc>p{padding:0 24px;margin-top:14px;max-width:52ch}.doc .sub{font-weight:700;margin-top:20px}
+.doc .next{margin-top:2px;color:var(--orange);font-weight:600}
+.pile[data-step="0"] .doc:nth-child(n+2),.pile[data-step="1"] .doc:nth-child(n+3),.pile[data-step="2"] .doc:nth-child(n+4){transform:translateY(130px);opacity:0;visibility:hidden}
 
-/* Dark: formula + rail */
-.dark{background:var(--green);color:var(--on-green);position:relative;overflow:hidden}
-.dark::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%);pointer-events:none}
-.dark .wrap{position:relative}
-.dark h2{color:#fff}
-.dark .eyebrow{color:var(--accent-soft)}
-.dark .lead{color:var(--on-green-muted)}
-.formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:48px}
-.fnode{background:var(--green-2);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
-.fnode small{display:block;font:600 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:8px}
-.fnode h3{color:#fff;font-size:19px}
-.fnode p{font-size:15.5px;color:var(--on-green-muted);margin-top:8px;line-height:1.5}
-.op{align-self:center;font:700 28px Archivo,sans-serif;color:var(--accent-soft)}
-.result{margin-top:14px;display:flex;align-items:center;gap:18px;background:var(--paper);color:var(--ink);border-radius:var(--r);padding:20px 22px}
-.result .eq{font:800 30px Archivo,sans-serif;color:var(--accent);line-height:1}
-.result b{font-family:Archivo,sans-serif;font-size:19px}
-.result span{display:block;color:var(--muted);font-size:16px}
-@media(max-width:860px){.formula{grid-template-columns:1fr}.op{justify-self:center}}
+/* Bewerber-Ebenen */
+.deck{position:relative;height:520px;perspective:1500px}
+.sheet{position:absolute;left:50%;top:50%;width:min(370px,84%);margin-left:max(-185px,-42%);background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px;box-shadow:0 26px 50px -30px rgba(20,22,25,.5);transition:transform .8s var(--ease),opacity .5s,visibility .5s}
+.sheet small{display:block;color:var(--muted);font-size:15px}
+.sheet b{display:block;font:700 20px/1.25 Archivo,sans-serif;margin:2px 0 4px}
+.sheet p{font-size:16.5px;color:var(--muted);line-height:1.45}
+.job{background:var(--green);color:#fff;border-color:var(--green)}.job small,.job p{color:var(--onm)}
+.job .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.job .tags span{font-size:15px;border:1px solid #4A7D61;border-radius:3px;padding:3px 10px}
+.state{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;padding:5px 11px;border-radius:3px;background:#E6E9EC;color:#3F474F;transition:opacity .4s}
+.ok .state{background:var(--orange);color:#fff}
+.deck .ex{position:absolute;right:0;bottom:0;font-size:15px;color:var(--muted)}
+.deck{--a:0}
+.deck .job{transform:translate3d(-70px,-250px,-260px) rotateY(16deg)}
+.deck .c3{transform:translate3d(90px,-120px,-260px) rotateY(16deg);background:#E4E7EA}
+.deck .c2{transform:translate3d(50px,-75px,-170px) rotateY(16deg);background:#ECEEF0}
+.deck .c1{transform:translate3d(10px,-30px,-85px) rotateY(16deg);background:#F5F6F7}
+.deck .c0{transform:translate3d(-30px,30px,40px) rotateY(0)}
+.deck[data-step="0"] .job{transform:translate3d(0,-110px,0)}
+.deck[data-step="1"] .job{transform:translate3d(-20px,-110px,60px) rotateY(16deg)}
+.deck[data-step="0"] .sheet:not(.job),.deck[data-step="1"] .sheet:not(.job){opacity:0;transform:translate3d(160px,-60px,-420px) rotateY(16deg)}
+.deck[data-step="2"] .c0{transform:translate3d(-30px,15px,0) rotateY(16deg)}
+.deck[data-step="2"] .state{opacity:0}
+.deck[data-step="4"] .c1,.deck[data-step="4"] .c2,.deck[data-step="4"] .c3{opacity:0;visibility:hidden}
+.deck[data-step="4"] .c0{transform:translate3d(-10px,-70px,90px)}
 
-.rail{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:72px;position:relative}
-.rail::before,.rail::after{content:"";position:absolute;top:21px;left:10%;right:10%;height:2px;background:rgba(255,255,255,.14)}
-.rail::after{background:var(--accent-soft);transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease) .2s}
-.rail.in::after{transform:scaleX(1)}
-.rail li{text-align:center;padding:0 10px;position:relative;z-index:1}
-.rail .dot{width:44px;height:44px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font:700 15px Archivo,sans-serif;background:var(--green);border:2px solid rgba(255,255,255,.25);color:var(--on-green-muted);transition:background .4s,border-color .4s,color .4s,transform .4s var(--ease)}
-.rail.in .dot{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.06)}
-.rail.in li:nth-child(1) .dot{transition-delay:.2s}.rail.in li:nth-child(2) .dot{transition-delay:.7s}.rail.in li:nth-child(3) .dot{transition-delay:1.2s}.rail.in li:nth-child(4) .dot{transition-delay:1.7s}.rail.in li:nth-child(5) .dot{transition-delay:2.2s}
-.rail h3{color:#fff;font-size:18px}
-.rail p{font-size:15px;color:var(--on-green-muted);margin-top:6px;line-height:1.45}
-@media(max-width:860px){
-  .rail{grid-template-columns:1fr;gap:26px;margin-top:52px}
-  .rail::before,.rail::after{top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto}
-  .rail::after{transform:scaleY(0);transform-origin:top}
-  .rail.in::after{transform:scaleY(1)}
-  .rail li{text-align:left;display:grid;grid-template-columns:44px 1fr;gap:4px 18px;padding:0}
-  .rail .dot{margin:0;grid-row:1/3}
-  .rail h3{align-self:end}
-}
+/* Pinnen nur mit genug Platz und ohne reduzierte Bewegung */
+.pin .hero{position:sticky;top:var(--h)}
+.pin .scene{padding:0;height:calc(var(--n)*62vh + 100vh)}
+.pin .scene>.wrap{position:sticky;top:var(--h);height:calc(100vh - var(--h));display:grid;align-items:center}
+.pin .steps{margin:26px 0}
+.pin .steps::before{content:"";position:absolute}
+.pin .steps li:not(.on) .n{background:#E3E6E9;color:#4B545D}
+.pin .steps li.past .n{background:var(--green);color:#fff}
+.pin .steps li:not(.on) h3{color:var(--muted)}
+.pin .steps .d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.pin .steps .d p{overflow:hidden;min-height:0;padding-top:0}
+.pin .steps li.on .d{grid-template-rows:1fr}
 
-/* Handover */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-@media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
-.checks{list-style:none;display:grid;gap:14px;margin-top:8px}
-.checks li{padding:16px 18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:flex;gap:14px;transition:transform .3s var(--ease),border-color .3s}
-.checks li:hover{transform:translateX(4px);border-color:#C9C9BD}
-.checks li::before{content:"✓";color:var(--accent);font-weight:700}
 
-/* Offer */
-.offer{background:var(--paper);border:2px solid var(--green);border-radius:12px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
-.offer h2{max-width:20ch}
-.offer p{color:var(--muted);margin-top:16px}
-.offer .btn{margin-top:28px}
-.offer .side{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:26px}
-.offer .side h3{color:#fff;margin-bottom:12px;font-size:18px}
-.offer .side ol{padding-left:20px;display:grid;gap:8px;color:var(--on-green-muted);font-size:16px}
-@media(max-width:860px){.offer{grid-template-columns:1fr;padding:28px}}
+/* Was ankommt */
+.two{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.board{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 40px 70px -50px rgba(20,22,25,.6)}
+.board .hd{background:var(--green);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;font-weight:600;font-size:16px}.board .hd span+span{color:var(--onm);font-weight:400}
+.board li{padding:16px 22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center}
+.board small{color:var(--orange);font-weight:600;font-size:15px}.board .f small{color:var(--green)}
+.board b{display:block;line-height:1.35}.board p{color:var(--muted);font-size:16px;line-height:1.4}
+.board em{font-style:normal;font-weight:600;font-size:15px;color:var(--green);white-space:nowrap}
 
-/* About */
-.about{display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:start}
-.portrait{width:200px;height:200px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:block}
-.quote{font:700 clamp(24px,3vw,34px)/1.2 Archivo,sans-serif;letter-spacing:-.01em;color:var(--green);text-wrap:balance}
-.about p{margin-top:18px;color:var(--muted);max-width:62ch}
-.sig{margin-top:24px;font:600 16px Archivo,sans-serif;color:var(--ink)}
-.sig span{display:block;font:400 15px "Source Sans 3",sans-serif;color:var(--muted)}
-@media(max-width:860px){.about{grid-template-columns:1fr;gap:24px}.portrait{width:132px;height:132px}}
+/* Ablauf */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
+.flow li{border-top:3px solid var(--green);padding-top:20px}
+.flow small{color:var(--orange);font-weight:600;font-size:16px}.flow p{color:var(--muted);margin-top:6px;font-size:17px}
+.fit{display:grid;grid-template-columns:1.3fr 1fr;gap:72px;margin-top:52px}
+.fit li{padding:14px 0 14px 34px;border-top:1px solid var(--line);position:relative}
+.fit ul{margin-top:14px}.fit li::before{content:"";position:absolute;left:4px;top:21px;width:8px;height:13px;border:solid var(--green);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.fit .no li::before{width:15px;height:0;border-width:0 0 3px;border-color:var(--orange);top:27px;left:1px;transform:none}
 
-/* FAQ */
-.faq{margin-top:40px;display:grid;gap:12px;max-width:860px}
-details{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);transition:border-color .3s}
-details[open]{border-color:var(--green)}
-summary{list-style:none;cursor:pointer;padding:20px 54px 20px 22px;position:relative;font-family:Archivo,"Segoe UI",Arial,sans-serif}
+.about{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:80px;align-items:center}
+.about img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:6px}
+.about p{color:var(--muted);margin-top:20px;max-width:54ch;font-size:19px}
+.about ul{margin-top:24px}.about li{padding:12px 0;border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:72px;align-items:start}
+details{border-top:1px solid #C9CED3}details:last-child{border-bottom:1px solid #C9CED3}
+summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-weight:700;font-size:19px;line-height:1.35;position:relative}
 summary::-webkit-details-marker{display:none}
-summary h3{font-size:18px;display:inline}
-summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font:600 24px Archivo,sans-serif;color:var(--accent);transition:transform .25s var(--ease)}
-details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-details p{padding:0 22px 22px;color:var(--muted);font-size:17px;max-width:70ch}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:28px;font-weight:500;color:var(--orange)}details[open] summary::after{content:"–"}
+details p{padding:0 44px 22px 0;color:var(--muted)}
+.end{position:relative;z-index:1;background:var(--ink);color:#fff;padding:128px 0}
+.end .lead{color:#B4BBC2}.end h2{max-width:16ch;font-size:clamp(36px,5.4vw,72px)}
+.end .cta small{color:#B4BBC2}
+footer{position:relative;z-index:1;background:var(--bg);padding:30px 0;font-size:16px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{margin-right:18px}
+.bar{display:none}
 
-/* CTA */
-.cta-band{text-align:center;padding:104px 0}
-.cta-band h2{margin:0 auto;max-width:20ch}
-.cta-band p{color:var(--on-green-muted);max-width:56ch;margin:20px auto 0}
-.cta-band .btn{margin-top:32px}
-.cta-band .note{color:var(--on-green-muted)}
-.cta-band a.mail{color:#fff}
-
-footer{padding:28px 0;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{margin-left:18px;text-decoration:none}
-footer a:first-child{margin-left:0}
-footer a:hover{text-decoration:underline}
-
-/* Reveal */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rv{opacity:1;transform:none;transition:none}
-  .rail::after,.rail .dot,.btn,.card,.checks li{transition:none!important}
-  .board-head .live i{animation:none}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:959px){
+ nav a:not(.btn){display:none}
+ .sec{padding:80px 0}.scene{padding:80px 0}
+ .why,.stage,.scene.flip .stage,.two,.fit,.about,.faq{grid-template-columns:minmax(0,1fr);gap:44px}
+ .scene.flip .txt{order:0}.flow{grid-template-columns:1fr 1fr}
+ .about img{max-width:340px}
+ .pile{height:632px}.doc{height:470px;font-size:16.5px;hyphens:auto}.doc header,.doc dl,.doc ul{padding-left:18px;padding-right:18px}.doc>p{padding:0 18px}.doc dl{grid-template-columns:1fr;padding-top:8px}.doc dt{padding:9px 0 0;font-size:15px}.doc dd{padding:0 0 3px}
+ .shade{background:linear-gradient(180deg,rgba(13,28,20,.9) 0%,rgba(13,28,20,.93) 70%,rgba(13,28,20,.6) 100%)}
 }
+@media(max-width:600px){
+ .hero{height:auto;min-height:calc(100svh - var(--h));padding:44px 0 96px}
+ .lead{font-size:18.5px}.flow{grid-template-columns:1fr}
+ .deck{height:450px}.sheet{padding:18px}
+ .board li{grid-template-columns:1fr}
+ .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+ .bar.show{transform:none;visibility:visible}.bar .btn{display:block;text-align:center;padding:15px}
+ footer{padding-bottom:100px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://automate-systems.de/#faq",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Welche Daten brauchen Sie von uns, und was passiert damit?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "AutoMate Systems braucht von Ihnen drei Dinge: eine Beschreibung Ihrer Zielkunden, Ihr Angebot und, wenn alte Angebote oder Bestandskunden reaktiviert werden sollen, die zugehörigen Kundendaten. Aus diesen Angaben bauen wir Ihre Kampagnen: wen wir ansprechen, mit welchem Anlass und mit welchem Text."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Wie viel Aufwand entsteht für unseren Vertrieb?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ihr Vertrieb übernimmt nur die qualifizierten Chancen und fasst dort nach. Recherche, Ansprache und Vorqualifizierung liegen bei uns. Ihre Mitarbeiter führen das Gespräch, schreiben das Angebot und bleiben am Kunden dran."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Funktioniert das auch mit einem schlecht gepflegten CRM?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ja, das System funktioniert auch mit einem lückenhaft gepflegten CRM. Uns reichen der Firmenname und ein Hinweis auf den früheren Vorgang, etwa ein altes Angebot oder der letzte Auftrag. Was fehlt, recherchieren wir neu: aktuelle Ansprechpartner, den heutigen Stand des Unternehmens und den Anlass für die Ansprache. Für neue Zielunternehmen brauchen wir Ihr CRM gar nicht."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Wie schnell sehen wir erste Ergebnisse?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Wie schnell erste Ergebnisse kommen, ist von Unternehmen zu Unternehmen unterschiedlich. Fest steht der Start: Ihre erste Kampagne geht 14 Tage nach dem Auftaktgespräch live. Wann daraus Gespräche werden, hängt von Zielgruppe, Angebot und der Länge Ihrer Verkaufszyklen ab."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Was unterscheidet das von einer Leadgenerierungs-Agentur?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "AutoMate Systems kommt aus dem Maschinen- und Anlagenbau, nicht aus dem Marketing. Gründer Kai Özcan hat selbst mehrere Jahre in der Branche gearbeitet. Deshalb ist jede Ansprache technisch korrekt, und Ihr Vertrieb bekommt vorqualifizierte Chancen mit Kontext statt Kontaktlisten."
-      }
-    }
-  ]
-}
-</script>
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viel Aufwand habe ich damit?","acceptedAnswer":{"@type":"Answer","text":"Sie erklären mir Ihre Leistung, Ihre Wunschkunden oder die offene Stelle und geben Liste, Texte und Anzeigen frei. Danach führen Sie die Gespräche. Recherche, Ansprache, Anzeigen und Vorqualifizierung liegen bei mir."}},{"@type":"Question","name":"Wann geht es los?","acceptedAnswer":{"@type":"Answer","text":"Die erste Kampagne geht 14 Tage nach dem Auftaktgespräch raus. Wann daraus Gespräche oder Bewerbungen werden, hängt von Zielgruppe, Region und Angebot ab."}},{"@type":"Question","name":"Was kostet das?","acceptedAnswer":{"@type":"Answer","text":"Die Zusammenarbeit läuft zunächst über drei Monate. Den Preis nenne ich Ihnen im Erstgespräch, sobald klar ist, was Ihr Betrieb braucht."}},{"@type":"Question","name":"Unser CRM ist schlecht gepflegt. Geht das trotzdem?","acceptedAnswer":{"@type":"Answer","text":"Ja. Für neue Zielunternehmen brauche ich Ihr CRM nicht."}},{"@type":"Question","name":"Was unterscheidet Sie von einer Agentur?","acceptedAnswer":{"@type":"Answer","text":"Ich komme aus der Technik, schreibe so, wie Techniker reden, und bin Ihr direkter Ansprechpartner. Kein Kundenbetreuer dazwischen."}}]}</script>
 </head>
-<body id="top">
+<body>
+<header><div class="wrap nav">
+ <a class="logo" href="#top"><img src="assets/logo.png" alt="AutoMate Systems" width="3355" height="554"></a>
+ <nav aria-label="Hauptmenü"><a href="#auftraege">Neue Aufträge</a><a href="#fachkraefte">Fachkräfte</a><a href="#ablauf">Ablauf</a><a href="#ueber-mich">Über mich</a><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Erstgespräch</a></nav>
+</div></header>
 
-<header id="hdr">
-  <div class="wrap nav">
-    <a class="logo" href="#top" aria-label="AutoMate Systems, zum Seitenanfang"><img src="assets/logo.png" alt="AutoMate Systems" width="157" height="26"></a>
-    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav id="menu">
-      <a href="#system">System</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#einstieg">Einstieg</a>
-      <a href="#ueber-mich">Über mich</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn" href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Potentialanalyse buchen</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow rv">Revenue & Pipeline Recovery System · Technischer Mittelstand</p>
-      <h1 class="rv" style="--d:.08s">Wir holen Umsatz&shy;chancen zurück. <em>Und finden neue.</em></h1>
-      <p class="lead rv" style="--d:.16s">Wir identifizieren und aktivieren die wertvollsten Umsatzchancen: in Ihrem bestehenden Datenbestand und außerhalb Ihres bestehenden Netzwerks. Ihr Vertrieb bekommt qualifizierte Gespräche statt Listen.</p>
-      <div class="cta rv" style="--d:.24s">
-        <a class="btn" href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Potentialanalyse buchen</a>
-        <a class="btn ghost" href="#system">Die drei Quellen ansehen</a>
-      </div>
-      <p class="note rv" style="--d:.3s">Unverbindlich · 20 Minuten · Sie sehen ein Ergebnis, bevor Sie sich entscheiden</p>
-      <ul class="sources rv" style="--d:.36s" aria-label="Drei Quellen für Pipeline">
-        <li><i></i>Verlorene Angebote</li>
-        <li><i></i>Inaktive Bestandskunden</li>
-        <li><i></i>Neue Zielunternehmen</li>
-      </ul>
-    </div>
-
-    <div class="board rv" style="--d:.2s" id="board" aria-label="Beispielhafte Pipeline-Übersicht">
-      <div class="board-head"><span>Pipeline-Recovery</span><span class="live"><i></i>Beispiel</span></div>
-      <div class="opp" data-final="Übergeben">
-        <span class="src">Verlorenes Angebot · 2023</span>
-        <span class="tag">Trigger erkannt</span>
-        <b>Verpackungslinie, Projekt verschoben</b>
-        <span class="trg"><span>Anlass:</span> Werkserweiterung angekündigt</span>
-      </div>
-      <div class="opp" data-final="Qualifiziert">
-        <span class="src">Inaktiver Bestandskunde</span>
-        <span class="tag">Trigger erkannt</span>
-        <b>Letzter Auftrag 2021</b>
-        <span class="trg"><span>Anlass:</span> Neuer Produktionsleiter im Haus</span>
-      </div>
-      <div class="opp" data-final="Antwort erhalten">
-        <span class="src">Neues Zielunternehmen</span>
-        <span class="tag">Trigger erkannt</span>
-        <b>Sondermaschinenbau, 140 Mitarbeiter</b>
-        <span class="trg"><span>Anlass:</span> Stellenanzeige Servicetechnik</span>
-      </div>
-      <div class="opp" data-final="Reaktiviert">
-        <span class="src">Verlorenes Angebot · 2022</span>
-        <span class="tag">Trigger erkannt</span>
-        <b>Retrofit Steuerung, kein Budget</b>
-        <span class="trg"><span>Anlass:</span> Neues Geschäftsjahr, neue Investitionsplanung</span>
-      </div>
-      <div class="board-foot">Jede Chance kommt mit Historie, aktuellem Stand und Anlass bei Ihrem Vertrieb an.</div>
-    </div>
-  </div>
+<main id="top">
+<section class="hero" id="hero">
+ <div class="layer" data-slot="back" data-v=".16"><img src="assets/hero/halle.webp" alt="" width="2000" height="1125" fetchpriority="high"></div>
+ <div class="shade"></div>
+ <div class="wrap">
+  <p class="who">Für inhabergeführte Betriebe</p>
+  <h1>Planbarkeit für den technischen Mittelstand.</h1>
+  <p class="lead">Ich gewinne für Sie planbar neue Aufträge und passende Fachkräfte. In Technikersprache statt Agenturdeutsch.</p>
+  <div class="cta"><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a><small>20 Minuten, unverbindlich</small></div>
+  <div class="paths"><a href="#auftraege">Mir fehlen Aufträge</a><a href="#fachkraefte">Mir fehlen Fachkräfte</a></div>
+ </div>
 </section>
 
-<section class="problem">
-  <div class="wrap">
-    <p class="eyebrow rv">Das Problem</p>
-    <h2 class="rv">Umsatz geht selten verloren. Er bleibt liegen.</h2>
-    <p class="lead rv">Im technischen Vertrieb dauern Projekte lange, Budgets verschieben sich, Ansprechpartner wechseln. Was heute nicht passt, wird selten wieder angefasst.</p>
-    <div class="cols3">
-      <div class="card rv">
-        <p class="kicker">Angebote ohne Nachfassen</p>
-        <h3>Verloren heißt oft nur: verschoben.</h3>
-        <p>Das Angebot von vor zwei Jahren steht noch im CRM. Ob sich beim Kunden etwas geändert hat, prüft niemand.</p>
-      </div>
-      <div class="card rv" style="--d:.1s">
-        <p class="kicker">Kunden ohne Projekt</p>
-        <h3>Wer gekauft hat, kauft wieder. Wenn man fragt.</h3>
-        <p>Ehemalige Kunden kennen Ihre Qualität. Trotzdem hören sie nach dem letzten Auftrag oft jahrelang nichts von Ihnen.</p>
-      </div>
-      <div class="card rv" style="--d:.2s">
-        <p class="kicker">Markt außerhalb des Netzwerks</p>
-        <h3>Neukunden kommen über Messen und Zufall.</h3>
-        <p>Passende Unternehmen gibt es genug. Für saubere Recherche und persönliche Ansprache fehlt dem Vertrieb die Zeit.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec w"><div class="wrap why">
+ <p class="say rv">Die Arbeit läuft. Bis sie es nicht mehr tut.</p>
+ <ul>
+  <li class="rv"><h3>Aufträge kommen, wann sie kommen</h3><p>Empfehlungen sind gut. Nur lässt sich damit keine Auslastung planen.</p></li>
+  <li class="rv"><h3>Stellen bleiben offen</h3><p>Die Anzeige steht im Portal. Die Leute, die Sie brauchen, haben einen Job und schauen dort gar nicht rein.</p></li>
+  <li class="rv"><h3>Keiner kümmert sich darum</h3><p>Zielkunden suchen, anschreiben, Anzeigen pflegen: Das fällt im Tagesgeschäft als Erstes hinten runter.</p></li>
+ </ul>
+</div></section>
 
-<section id="system">
-  <div class="wrap">
-    <p class="eyebrow rv">Das System</p>
-    <h2 class="rv">Drei Quellen für Ihre Pipeline.</h2>
-    <p class="promise rv">Zwei davon liegen bereits in Ihren Daten. Die dritte erschließen wir neu. Alle drei laufen durch denselben Prozess und enden an derselben Stelle: bei Ihrem Vertrieb.</p>
+<section class="scene" id="auftraege" style="--n:4" data-n="4"><div class="wrap"><div class="stage">
+ <div class="txt"><h2>Anfragen, mit denen Sie planen können.</h2><ol class="steps"><li data-s="0"><span class="n">1</span><div><h3>Wunschkunden festlegen</h3><div class="d"><p>Branche, Größe, Region und wer bei denen entscheidet.</p></div></div></li><li data-s="1"><span class="n">2</span><div><h3>Zielliste aufbauen</h3><div class="d"><p>Firmen und Entscheider, die zu Ihrer Leistung passen. Sie geben die Liste frei.</p></div></div></li><li data-s="2"><span class="n">3</span><div><h3>Persönlich anschreiben</h3><div class="d"><p>Mit Bezug zum jeweiligen Betrieb, technisch korrekt, in mehreren Schritten.</p></div></div></li><li data-s="3"><span class="n">4</span><div><h3>Übergabe an Sie</h3><div class="d"><p>Firmen mit Interesse übergebe ich Ihnen mit Ansprechpartner, Bedarf und bisherigem Verlauf. Sie führen das Gespräch und schreiben das Angebot.</p></div></div></li></ol><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a></div>
+ <div class="vis pile" data-step="3">
+  <article class="doc"><header><b>Wunschkunde</b><span>Beispiel</span></header><dl><dt>Branche</dt><dd>Maschinenbau, Verpackung und Fördertechnik</dd><dt>Region</dt><dd>Baden-Württemberg und Bayern</dd><dt>Ansprechpartner</dt><dd>Leitung Einkauf oder Technik</dd><dt>Bedarf</dt><dd>Schweißbaugruppen in kleinen und mittleren Serien</dd></dl></article>
+  <article class="doc"><header><b>Zielliste</b><span>Beispiel</span></header><ul><li><b>Hersteller von Verpackungsmaschinen</b><span>Leitung Einkauf</span></li><li><b>Fördertechnik-Hersteller</b><span>Technische Leitung</span></li><li><b>Hersteller von Abfüllanlagen</b><span>Leitung Einkauf</span></li><li class="out"><b>Händler für Gebrauchtmaschinen</b><span>Gestrichen: keine Fertigung</span></li></ul></article>
+  <article class="doc"><header><b>Anschreiben</b><span>Beispiel</span></header><p class="sub">Betreff: kurze Frage</p><p>Hallo Frau Berger,</p><p>ich hab mir Ihren neuen Kartonierer angeschaut, bei dem der Formatwechsel ganz ohne Werkzeug geht. Das ist mir direkt hängen geblieben.</p><p>Deswegen war ich so frei und habe skizziert, wie das Maschinengestell dafür einbaufertig bei Ihnen ankommt: geschweißt, bearbeitet und lackiert …</p></article>
+  <article class="doc"><header><b>Übergabe an Sie</b><span>Beispiel</span></header><dl><dt>Firma</dt><dd>Hersteller von Verpackungsmaschinen</dd><dt>Kontakt</dt><dd>Leitung Einkauf, mit Name und Mailadresse</dd><dt>Bedarf</dt><dd>Zweiter Lieferant für Schweißbaugruppen</dd><dt>Verlauf</dt><dd>Hat auf das zweite Anschreiben geantwortet und will Referenzteile sehen</dd></dl><p class="next">Ihr nächster Schritt: Gespräch führen</p></article>
+ </div>
+</div></div></section>
 
-    <div class="srcs">
-      <article class="srcrow rv">
-        <div class="num">01</div>
-        <div>
-          <p class="en">Lost Opportunity Recovery</p>
-          <h3>Verlorene Opportunities</h3>
-          <p>Wir gehen durch Ihre alten Vorgänge und prüfen, wo sich die Lage beim Kunden verändert hat. Aus historischem Kontext, aktuellen Unternehmensdaten und relevanten Triggern entsteht ein konkreter Grund, wieder ins Gespräch zu kommen.</p>
-        </div>
-        <div>
-          <p class="lbl">Was wir analysieren</p>
-          <ul class="dash">
-            <li>Verlorene Angebote</li>
-            <li>Verschobene Projekte</li>
-            <li>Alte Opportunities</li>
-            <li>Abgebrochene Verkaufsprozesse</li>
-          </ul>
-        </div>
-      </article>
 
-      <article class="srcrow rv">
-        <div class="num">02</div>
-        <div>
-          <p class="en">Dormant Customer Recovery</p>
-          <h3>Inaktive Bestandskunden</h3>
-          <p>Für jeden Account prüft das System eine einzige Frage. Erst wenn es darauf eine belastbare Antwort gibt, folgt die gezielte Reaktivierung.</p>
-          <p class="q">Warum könnte genau dieser Kunde jetzt wieder Bedarf haben?</p>
-        </div>
-        <div>
-          <p class="lbl">Wen wir identifizieren</p>
-          <ul class="dash">
-            <li>Ehemalige Kunden</li>
-            <li>Inaktive Accounts</li>
-            <li>Kunden ohne aktuelle Projekte</li>
-            <li>Vergangene Käufer mit neuem Potenzial</li>
-          </ul>
-        </div>
-      </article>
+<section class="scene w flip" id="fachkraefte" style="--n:5" data-n="5"><div class="wrap"><div class="stage">
+ <div class="txt"><h2>Bewerber, die wirklich passen.</h2><ol class="steps"><li data-s="0"><span class="n">1</span><div><h3>Stelle klären</h3><div class="d"><p>Was die Person können muss und was für Ihren Betrieb spricht.</p></div></div></li><li data-s="1"><span class="n">2</span><div><h3>Anzeigen auf Social Media</h3><div class="d"><p>Auf Facebook und Instagram, auch für Leute, die gar nicht aktiv suchen.</p></div></div></li><li data-s="2"><span class="n">3</span><div><h3>Kurzbewerbung in wenigen Minuten</h3><div class="d"><p>Ohne Anschreiben und Lebenslauf. Niedrige Hürde für Leute aus Werkstatt und Baustelle.</p></div></div></li><li data-s="3"><span class="n">4</span><div><h3>Vorqualifizieren</h3><div class="d"><p>Ich prüfe Ausbildung, Erfahrung, Wohnort und Führerschein.</p></div></div></li><li data-s="4"><span class="n">5</span><div><h3>Übergabe an Sie</h3><div class="d"><p>Sie laden nur die Passenden zum Gespräch ein.</p></div></div></li></ol><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a></div>
+ <div class="deck" data-step="3">
+  <div class="sheet job"><small>Offene Stelle</small><b>Elektroniker für Betriebstechnik</b><p>Vollzeit, unbefristet</p><div class="tags"><span>Elektroausbildung</span><span>Führerschein B</span><span>Bis 40 km</span></div></div>
+  <div class="sheet c3"><small>Bewerbung</small><b>Frisch ausgelernt</b><p>Sucht Teilzeit, Stelle ist Vollzeit</p><span class="state">Passt nicht</span></div>
+  <div class="sheet c2"><small>Bewerbung</small><b>3 Jahre Erfahrung</b><p>120 km entfernt, kein Umzug</p><span class="state">Passt nicht</span></div>
+  <div class="sheet c1"><small>Bewerbung</small><b>Quereinsteiger</b><p>Keine Elektroausbildung</p><span class="state">Passt nicht</span></div>
+  <div class="sheet c0 ok"><small>Bewerbung</small><b>6 Jahre Erfahrung</b><p>Führerschein B, 25 km entfernt</p><span class="state">Passt</span></div>
+  <span class="ex">Beispiel</span>
+ </div>
+</div></div></section>
 
-      <article class="srcrow rv">
-        <div class="num">03</div>
-        <div>
-          <p class="en">New Opportunity Generation</p>
-          <h3>Neue, bisher unbekannte Unternehmen</h3>
-          <p>Unser KI-gestütztes Outreach-System findet Unternehmen, die zu Ihnen passen, und spricht sie mit einem recherchierten, individuellen Ansatz an. Keine Massenmails, keine Textbausteine.</p>
-        </div>
-        <div>
-          <p class="lbl">Acht Schritte bis zur Übergabe</p>
-          <ol class="steps8">
-            <li>Zielunternehmen identifizieren</li>
-            <li>Ansprechpartner recherchieren</li>
-            <li>Accounts qualifizieren</li>
-            <li>Trigger und Informationen finden</li>
-            <li>Hochpersonalisierte Ansätze erstellen</li>
-            <li>Gezielte Outreach-Kampagne</li>
-            <li>Antworten qualifizieren</li>
-            <li>Chancen an Vertrieb übergeben</li>
-          </ol>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<section class="dark" id="ablauf">
-  <div class="wrap">
-    <p class="eyebrow rv">Der Ablauf</p>
-    <h2 class="rv">Aus Daten wird ein Anlass. Aus dem Anlass ein Gespräch.</h2>
-    <p class="lead rv">Niemand antwortet auf „Wir wollten uns mal wieder melden“. Deshalb beginnt jede Ansprache mit einem Grund, der für genau dieses Unternehmen heute zählt.</p>
+<section class="sec"><div class="wrap two">
+ <div class="rv"><h2>Bei Ihnen landet nur, was passt.</h2><p class="lead">Interessenten und Bewerber kommen mit allem, was Sie für das erste Gespräch brauchen.</p></div>
+ <div class="board rv"><div class="hd"><span>Ihre Woche</span><span>Beispiel</span></div><ul>
+  <li><div><small>Neukunde</small><b>Hersteller von Verpackungsmaschinen, 45 Mitarbeiter</b><p>Sucht zweiten Lieferanten für Schweißbaugruppen</p></div><em>Übergeben</em></li>
+  <li class="f"><div><small>Bewerbung</small><b>Elektroniker für Betriebstechnik</b><p>6 Jahre Erfahrung, Führerschein B, 25 km entfernt</p></div><em>Vorqualifiziert</em></li>
+  <li><div><small>Neukunde</small><b>Fördertechnik-Hersteller, 60 Mitarbeiter</b><p>Neue Montagelinie geplant, Bedarf an Steuerungsbau</p></div><em>Übergeben</em></li>
+  <li class="f"><div><small>Bewerbung</small><b>Servicetechniker Außendienst</b><p>Aktuell angestellt, wechselbereit ab Q2</p></div><em>Übergeben</em></li>
+ </ul></div>
+</div></section>
 
-    <div class="formula">
-      <div class="fnode rv">
-        <small>Aus Ihrem CRM</small>
-        <h3>Historischer Kontext</h3>
-        <p>Was wurde angeboten, woran ist es gescheitert, wer war beteiligt?</p>
-      </div>
-      <div class="op rv" style="--d:.1s" aria-hidden="true">+</div>
-      <div class="fnode rv" style="--d:.15s">
-        <small>Recherchiert</small>
-        <h3>Aktuelle Unternehmensdaten</h3>
-        <p>Wie steht das Unternehmen heute da, wer entscheidet inzwischen?</p>
-      </div>
-      <div class="op rv" style="--d:.25s" aria-hidden="true">+</div>
-      <div class="fnode rv" style="--d:.3s">
-        <small>Laufend beobachtet</small>
-        <h3>Relevante Trigger</h3>
-        <p>Investitionen, neue Standorte, Personalwechsel, Stellenanzeigen.</p>
-      </div>
-    </div>
-    <div class="result rv" style="--d:.4s">
-      <span class="eq" aria-hidden="true">=</span>
-      <div><b>Ein konkreter Grund für das Gespräch</b><span>Individuell pro Unternehmen, nachvollziehbar für Ihren Vertrieb.</span></div>
-    </div>
+<section class="sec w" id="ablauf"><div class="wrap">
+ <h2 class="rv">Erst klären, dann umsetzen.</h2><p class="lead rv">Nichts geht raus, bevor Sie es freigegeben haben.</p>
+ <ol class="flow">
+  <li class="rv"><small>20 Minuten</small><h3>Erstgespräch</h3><p>Wo klemmt es, und kann ich helfen? Wenn nicht, sage ich das.</p></li>
+  <li class="rv"><small>Woche 1</small><h3>Plan</h3><p>Wunschkunden oder Stellenprofil, Texte und Ablauf. Sie geben frei.</p></li>
+  <li class="rv"><small>Nach 14 Tagen</small><h3>Start</h3><p>Die erste Kampagne geht raus, Anschreiben oder Anzeigen.</p></li>
+  <li class="rv"><small>Laufend</small><h3>Bericht</h3><p>Sie sehen jeden Monat, was lief und was als Nächstes kommt.</p></li>
+ </ol>
+</div></section>
 
-    <ol class="rail" id="rail">
-      <li><div class="dot">1</div><h3>Priorisieren</h3><p>Die Chancen mit dem höchsten Potenzial zuerst.</p></li>
-      <li><div class="dot">2</div><h3>Personalisieren</h3><p>Ansprache mit Bezug auf Historie und Anlass.</p></li>
-      <li><div class="dot">3</div><h3>Reaktivieren</h3><p>Gezielter Kontakt zum richtigen Ansprechpartner.</p></li>
-      <li><div class="dot">4</div><h3>Qualifizieren</h3><p>Antworten prüfen: echter Bedarf oder nicht.</p></li>
-      <li><div class="dot">5</div><h3>Übergeben</h3><p>Die Chance geht mit Kontext an Ihren Vertrieb.</p></li>
-    </ol>
-  </div>
-</section>
+<section class="sec"><div class="wrap">
+ <h2 class="rv">Nicht für jeden. Mit Absicht.</h2>
+ <div class="fit"><div class="rv"><h3>Passt, wenn</h3><ul><li>Ihr Betrieb 10 bis 70 Mitarbeiter hat und inhabergeführt ist</li><li>Sie in Fertigung, Maschinenbau, Fahrzeugbau, Bau, Gleisbau, Abbruch oder Handwerk tätig sind</li><li>Aufträge vor allem über Empfehlungen kommen oder Fachkräfte fehlen</li></ul></div>
+ <div class="no rv"><h3>Passt nicht, wenn</h3><ul><li>Sie Teil eines Konzerns sind</li><li>Ihre Kunden überwiegend Privatleute sind</li><li>Sie reinen Handel betreiben</li></ul></div></div>
+</div></section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow rv">Für Ihren Vertrieb</p>
-      <h2 class="rv">Ihr Vertrieb übernimmt erst, wenn es sich lohnt.</h2>
-      <p class="lead rv">Recherche, Priorisierung, Ansprache und Vorqualifizierung liegen bei uns. Ihre Leute führen die Gespräche und schreiben die Angebote.</p>
-    </div>
-    <ul class="checks">
-      <li class="rv">Jede übergebene Chance ist vorqualifiziert und hat geantwortet.</li>
-      <li class="rv" style="--d:.08s">Historie, aktueller Stand und Anlass liegen bei der Übergabe vor.</li>
-      <li class="rv" style="--d:.16s">Texte sind technisch korrekt und klingen nicht nach Agentur.</li>
-      <li class="rv" style="--d:.24s">Sie geben Zielgruppe und Ansprache frei, bevor etwas rausgeht.</li>
-    </ul>
-  </div>
-</section>
+<section class="sec w" id="ueber-mich"><div class="wrap about">
+ <img class="rv" data-slot="portrait" src="assets/kai-oezcan-portrait.jpg" alt="Kai Özcan, Gründer von AutoMate Systems" width="1000" height="1000">
+ <div class="rv"><h2>Ich komme aus der Technik, nicht aus der Werbung.</h2><p>Ich bin Kai Özcan aus Ulm. Ich kenne Betriebe von innen und weiß, wie ein Techniker eine Mail liest und warum ein guter Monteur nicht in Jobbörsen sucht.</p>
+ <ul><li><b>2 Jahre Field Service:</b> Einsatzplanung und Kundenkontakt vor Ort</li><li><b>2 Jahre Fahrzeugbau:</b> gewachsene Prozesse im Mittelstand</li><li><b>Direkter Draht:</b> Sie sprechen mit mir, nicht mit einem Kundenbetreuer</li></ul></div>
+</div></section>
 
-<section id="einstieg" style="padding-top:0">
-  <div class="wrap">
-    <div class="offer rv">
-      <div>
-        <p class="eyebrow">Der Einstieg</p>
-        <h2>Erst das Ergebnis sehen. Dann entscheiden.</h2>
-        <p>In der Potentialanalyse schauen wir gemeinsam auf Ihre drei Quellen: alte Angebote, inaktive Kunden und Ihren Zielmarkt. Danach wissen Sie, wo bei Ihnen am meisten liegt und womit wir anfangen würden.</p>
-        <p>Für den Start bereiten wir eine Kampagne für ein Segment Ihrer Wahl vor. Sie prüfen Zielgruppe, Anlass und Texte, bevor irgendetwas rausgeht.</p>
-        <a class="btn" href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Potentialanalyse buchen</a>
-      </div>
-      <div class="side">
-        <h3>Was Sie bekommen</h3>
-        <ol>
-          <li>Eine Einschätzung, welche Quelle sich bei Ihnen zuerst lohnt</li>
-          <li>Eine fertig vorbereitete Kampagne für ein Segment</li>
-          <li>Ihre Freigabe vor dem ersten Versand</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec" id="faq"><div class="wrap faq"><h2>Gut zu wissen.</h2><div><details><summary>Wie viel Aufwand habe ich damit?</summary><p>Sie erklären mir Ihre Leistung, Ihre Wunschkunden oder die offene Stelle und geben Liste, Texte und Anzeigen frei. Danach führen Sie die Gespräche. Recherche, Ansprache, Anzeigen und Vorqualifizierung liegen bei mir.</p></details><details><summary>Wann geht es los?</summary><p>Die erste Kampagne geht 14 Tage nach dem Auftaktgespräch raus. Wann daraus Gespräche oder Bewerbungen werden, hängt von Zielgruppe, Region und Angebot ab.</p></details><details><summary>Was kostet das?</summary><p>Die Zusammenarbeit läuft zunächst über drei Monate. Den Preis nenne ich Ihnen im Erstgespräch, sobald klar ist, was Ihr Betrieb braucht.</p></details><details><summary>Unser CRM ist schlecht gepflegt. Geht das trotzdem?</summary><p>Ja. Für neue Zielunternehmen brauche ich Ihr CRM nicht.</p></details><details><summary>Was unterscheidet Sie von einer Agentur?</summary><p>Ich komme aus der Technik, schreibe so, wie Techniker reden, und bin Ihr direkter Ansprechpartner. Kein Kundenbetreuer dazwischen.</p></details></div></div></section>
 
-<section class="problem">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow rv">Für wen</p>
-      <h2 class="rv">Passt, wenn Ihre Projekte erklärungs&shy;bedürftig sind.</h2>
-    </div>
-    <ul class="checks">
-      <li class="rv">Sie sind ein technisches Unternehmen im Mittelstand: Maschinen, Anlagen, Geräte, Komponenten oder technische Dienstleistungen.</li>
-      <li class="rv" style="--d:.08s">Sie haben ein CRM oder eine Angebotshistorie, auch wenn sie nicht perfekt gepflegt ist.</li>
-      <li class="rv" style="--d:.16s">Ihre Verkaufszyklen sind lang, und nicht jedes Angebot wird konsequent nachgefasst.</li>
-      <li class="rv" style="--d:.24s">Ihr Vertrieb soll Gespräche führen, nicht Listen abtelefonieren.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="ueber-mich">
-  <div class="wrap about">
-    <img class="portrait rv" src="assets/kai-oezcan.jpg" alt="Kai Özcan, Gründer von AutoMate Systems" width="200" height="200" loading="lazy">
-    <div>
-      <p class="quote rv">„Ich kenne Ihre Branche. Ich komme nicht aus einer Marketing-Agentur.“</p>
-      <p class="rv">Ich habe selbst mehrere Jahre im Maschinen- und Anlagenbau gearbeitet. Ich weiß, warum ein Projekt verschoben wird, wie lange eine Investitionsentscheidung dauert und wie ein Techniker eine Mail liest.</p>
-      <p class="rv">Deshalb ist jede Ansprache technisch korrekt und das System so gebaut, dass Ihr Vertrieb es im Alltag wirklich nutzt.</p>
-      <p class="sig rv">Kai Özcan<span>Gründer, AutoMate Systems</span></p>
-    </div>
-  </div>
-</section>
-
-<section class="problem" id="faq">
-  <div class="wrap">
-    <h2 class="rv">Häufige Fragen</h2>
-    <div class="faq">
-      <details class="rv" open>
-        <summary><h3>Welche Daten brauchen Sie von uns, und was passiert damit?</h3></summary>
-        <p>AutoMate Systems braucht von Ihnen drei Dinge: eine Beschreibung Ihrer Zielkunden, Ihr Angebot und, wenn alte Angebote oder Bestandskunden reaktiviert werden sollen, die zugehörigen Kundendaten. Aus diesen Angaben bauen wir Ihre Kampagnen: wen wir ansprechen, mit welchem Anlass und mit welchem Text.</p>
-      </details>
-      <details class="rv">
-        <summary><h3>Wie viel Aufwand entsteht für unseren Vertrieb?</h3></summary>
-        <p>Ihr Vertrieb übernimmt nur die qualifizierten Chancen und fasst dort nach. Recherche, Ansprache und Vorqualifizierung liegen bei uns. Ihre Mitarbeiter führen das Gespräch, schreiben das Angebot und bleiben am Kunden dran.</p>
-      </details>
-      <details class="rv">
-        <summary><h3>Funktioniert das auch mit einem schlecht gepflegten CRM?</h3></summary>
-        <p>Ja, das System funktioniert auch mit einem lückenhaft gepflegten CRM. Uns reichen der Firmenname und ein Hinweis auf den früheren Vorgang, etwa ein altes Angebot oder der letzte Auftrag. Was fehlt, recherchieren wir neu: aktuelle Ansprechpartner, den heutigen Stand des Unternehmens und den Anlass für die Ansprache. Für neue Zielunternehmen brauchen wir Ihr CRM gar nicht.</p>
-      </details>
-      <details class="rv">
-        <summary><h3>Wie schnell sehen wir erste Ergebnisse?</h3></summary>
-        <p>Wie schnell erste Ergebnisse kommen, ist von Unternehmen zu Unternehmen unterschiedlich. Fest steht der Start: Ihre erste Kampagne geht 14 Tage nach dem Auftaktgespräch live. Wann daraus Gespräche werden, hängt von Zielgruppe, Angebot und der Länge Ihrer Verkaufszyklen ab.</p>
-      </details>
-      <details class="rv">
-        <summary><h3>Was unterscheidet das von einer Leadgenerierungs-Agentur?</h3></summary>
-        <p>AutoMate Systems kommt aus dem Maschinen- und Anlagenbau, nicht aus dem Marketing. Gründer Kai Özcan hat selbst mehrere Jahre in der Branche gearbeitet. Deshalb ist jede Ansprache technisch korrekt, und Ihr Vertrieb bekommt vorqualifizierte Chancen mit Kontext statt Kontaktlisten.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="dark cta-band">
-  <div class="wrap">
-    <p class="eyebrow rv">20 Minuten. Eine klare Antwort.</p>
-    <h2 class="rv">Wie viel Pipeline liegt bei Ihnen ungenutzt?</h2>
-    <p class="rv">Wir schauen gemeinsam auf Ihre alten Angebote, Ihre Bestandskunden und Ihren Zielmarkt. Danach wissen Sie, welche Quelle sich zuerst lohnt.</p>
-    <a class="btn rv" href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Potentialanalyse buchen</a>
-    <p class="note rv">Unverbindlich · 20 Minuten · Oder direkt per Mail: <a class="mail" href="mailto:kai@automate-systems.de">kai@automate-systems.de</a></p>
-  </div>
-</section>
-
+<section class="end"><div class="wrap"><h2>20 Minuten. Eine klare Antwort.</h2><p class="lead">Danach wissen Sie, ob ich Ihnen bei Aufträgen oder Fachkräften helfen kann.</p><div class="cta"><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch vereinbaren</a><small>Oder per Mail: <a href="mailto:kai@automate-systems.de">kai@automate-systems.de</a></small></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 AutoMate Systems</span>
-    <span><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© 2026 AutoMate Systems</span><span><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></span></div></footer>
+<div class="bar" id="bar"><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a></div>
 
 <script>
+/* Plaetze fuer generierte Medien. Dateiname eintragen, dann ersetzt er die gezeichnete Ebene.
+   video: 16:9, 1920x1080, mp4, stumm, Schleife 6-10 s, moeglichst unter 4 MB (ersetzt die hintere Ebene)
+   back: 2000x1125, webp
+   portrait: 1200x1200 jpg */
+const MEDIA={video:'',poster:'assets/hero/halle.webp',back:'',portrait:''};
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const calm=matchMedia('(prefers-reduced-motion: reduce)'),room=matchMedia('(min-width:960px) and (min-height:660px)');
+ ['back'].forEach(k=>{if(MEDIA[k]){const i=new Image();i.alt='';i.src=MEDIA[k];$('[data-slot='+k+']').replaceChildren(i)}});
+ if(MEDIA.portrait)$('[data-slot=portrait]').src=MEDIA.portrait;
+ if(MEDIA.video){const b=$('[data-slot=back]');
+  if(calm.matches){if(MEDIA.poster){const i=new Image();i.alt='';i.src=MEDIA.poster;b.replaceChildren(i)}}
+  else{const v=document.createElement('video');v.muted=v.loop=v.autoplay=v.playsInline=true;if(MEDIA.poster)v.poster=MEDIA.poster;v.src=MEDIA.video;b.replaceChildren(v);
+   new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause()).observe($('#hero'))}}
 
-  // Header-Schatten beim Scrollen
-  var hdr = document.getElementById('hdr');
-  function onScroll(){ hdr.classList.toggle('scrolled', window.scrollY > 8); }
-  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
-
-  // Mobiles Menü
-  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', function(){
-    var open = menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
+ const hero=$('#hero'),layers=$$('.layer'),bar=$('#bar');
+ const scenes=$$('.scene').map(el=>({el,n:+el.dataset.n,li:$$('.steps li',el),deck:$('.deck',el),pile:$('.pile',el),p:0,step:-1}));
+ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+ let y=scrollY,raf=0;
+ function mode(){document.documentElement.classList.toggle('pin',room.matches&&!calm.matches);scenes.forEach(s=>s.step=-1);kick()}
+ function draw(){
+  raf=0;const target=scrollY,pin=document.documentElement.classList.contains('pin'),vh=innerHeight;
+  y+=(target-y)*.18;if(Math.abs(target-y)<.4||calm.matches)y=target;
+  const off=y-target; // Nachlauf: weiche Bewegung, Seite selbst scrollt nativ
+  if(!calm.matches&&target<vh*1.3){const k=pin?1:.35;layers.forEach(l=>l.style.transform='translate3d(0,'+(-y*l.dataset.v*k).toFixed(1)+'px,0) scale('+(1+y*l.dataset.v*k*.0005).toFixed(4)+')');}
+  scenes.forEach(s=>{const r=s.el.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)return;
+   const top=r.top-off;
+   let p=pin?clamp((68-top)/(r.height-vh)):calm.matches?1:clamp((vh*.75-(s.deck||s.el.querySelector('.vis')).getBoundingClientRect().top)/(vh*.6));
+   const st=Math.min(s.n-1,Math.floor(p*s.n*.999));
+   if(st!==s.step){s.step=st;s.li.forEach((l,i)=>{l.classList.toggle('on',i===st);l.classList.toggle('past',i<st)});if(s.pile)s.pile.dataset.step=calm.matches?3:st;if(s.deck)s.deck.dataset.step=pin?st:Math.max(2,st===4?3:st)}
   });
-  menu.addEventListener('click', function(e){
-    if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }
-  });
-
-  // Einblenden beim Scrollen
-  var items = document.querySelectorAll('.rv, #rail');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-    items.forEach(function(el){ io.observe(el); });
-  }
-
-  // Hero-Board: Chancen durchlaufen nacheinander ihren Status
-  var rows = [].slice.call(document.querySelectorAll('#board .opp'));
-  function finish(row){
-    var tag = row.querySelector('.tag');
-    tag.textContent = row.dataset.final;
-    tag.classList.add(row.dataset.final === 'Übergeben' ? 'done' : 'g');
-  }
-  if (reduce) { rows.forEach(finish); return; }
-  var i = 0;
-  function reset(){
-    rows.forEach(function(r){
-      var t = r.querySelector('.tag');
-      t.textContent = 'Trigger erkannt'; t.classList.remove('g','done');
-    });
-  }
-  function tick(){
-    rows.forEach(function(r){ r.classList.remove('active'); });
-    if (i === rows.length) { i = 0; setTimeout(function(){ reset(); setTimeout(tick, 900); }, 2600); return; }
-    var row = rows[i], tag = row.querySelector('.tag');
-    row.classList.add('active');
-    setTimeout(function(){
-      finish(row);
-      tag.classList.add('pop');
-      setTimeout(function(){ tag.classList.remove('pop'); }, 350);
-    }, 900);
-    i++;
-    setTimeout(tick, 1900);
-  }
-  setTimeout(tick, 1400);
+  bar.classList.toggle('show',target>vh*.8);
+  if(y!==target)kick();
+ }
+ function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+ addEventListener('scroll',kick,{passive:true});addEventListener('resize',mode);calm.addEventListener('change',mode);mode();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.rv').forEach(e=>io.observe(e));
 })();
 </script>
 </body>
