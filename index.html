@@ -70,7 +70,8 @@ nav .btn{padding:11px 18px;font-size:15px}
 /* Blaetterstapel: jedes Blatt legt sich ueber das vorige, dessen Kopfzeile sichtbar bleibt */
 .pile{position:relative;height:540px;--o:54px}
 .doc{position:absolute;left:0;right:0;top:calc(var(--i)*var(--o));height:372px;background:#fff;border:1px solid #CDD2D7;border-radius:6px;overflow:hidden;box-shadow:0 -14px 34px -22px rgba(20,22,25,.45);transition:transform .75s var(--ease),opacity .4s;font-size:17.5px;line-height:1.45}
-.doc:nth-child(1){--i:0}.doc:nth-child(2){--i:1}.doc:nth-child(3){--i:2}.doc:nth-child(4){--i:3}
+.doc:nth-child(1){--i:0}.doc:nth-child(2){--i:1}.doc:nth-child(3){--i:2}.doc:nth-child(4){--i:3}.doc:nth-child(5){--i:4}
+.doc i,.doc .cap,.mob{display:none}
 .doc header{position:static;background:none;backdrop-filter:none;border:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 24px}
 .doc header b{font:700 18px Archivo,sans-serif}.doc header span{font-size:15px;color:var(--muted)}
 .doc:last-child{border-color:var(--green)}.doc:last-child header{background:var(--green);color:#fff;border-color:var(--green)}.doc:last-child header span{color:var(--onm)}
@@ -79,7 +80,7 @@ nav .btn{padding:11px 18px;font-size:15px}
 .doc .out b{text-decoration:line-through;color:var(--muted)}
 .doc>p{padding:0 24px;margin-top:14px;max-width:52ch}.doc .sub{font-weight:700;margin-top:20px}
 .doc .next{margin-top:2px;color:var(--orange);font-weight:600}
-.pile[data-step="0"] .doc:nth-child(n+2),.pile[data-step="1"] .doc:nth-child(n+3),.pile[data-step="2"] .doc:nth-child(n+4){transform:translateY(130px);opacity:0;visibility:hidden}
+.pin .pile[data-step="0"] .doc:nth-child(n+2),.pin .pile[data-step="1"] .doc:nth-child(n+3),.pin .pile[data-step="2"] .doc:nth-child(n+4){transform:translateY(130px);opacity:0;visibility:hidden}
 
 /* Bewerber-Ebenen */
 .deck{position:relative;height:520px;perspective:1500px}
@@ -155,6 +156,29 @@ footer{position:relative;z-index:1;background:var(--bg);padding:30px 0;font-size
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a{margin-right:18px}
 .bar{display:none}
 
+/* Ohne Pinnen (Handy, Tablet, niedrige Fenster): Blaetter stapeln sich rein per position:sticky, kein Skript beim Scrollen */
+html:not(.pin) .stage{display:flex;flex-direction:column;align-items:stretch;gap:28px}
+html:not(.pin) .stage .txt{display:contents}
+html:not(.pin) .steps,html:not(.pin) .deck{display:none}
+html:not(.pin) .stage .btn{order:3;align-self:flex-start}
+html:not(.pin) .pile{display:block;order:2;height:auto;width:100%;max-width:600px;--o:46px}
+html:not(.pin) .doc{position:sticky;top:calc(var(--h) + 10px + var(--i)*var(--o));height:auto;min-height:var(--dh,0);margin-bottom:calc(18px + (var(--m,4) - 1 - var(--i))*var(--o));transition:none;font-size:16.5px;padding-bottom:12px}
+html:not(.pin) .doc:last-child{margin-bottom:18px}
+html:not(.pin) .doc+.doc{margin-top:34vh;margin-top:34svh}
+html:not(.pin) .mob{--m:5}
+html:not(.pin) .pile.flat .doc{position:relative;top:auto;min-height:0;margin:0 0 16px}
+html:not(.pin) .doc header{height:46px;padding:0 16px;justify-content:flex-start;gap:10px}
+html:not(.pin) .doc header span{margin-left:auto}
+html:not(.pin) .doc i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:700 14px Archivo,sans-serif}
+html:not(.pin) .doc:last-child i{background:var(--orange)}
+html:not(.pin) .doc .cap{display:block;color:var(--muted)}
+html:not(.pin) .doc>p{padding:0 16px;margin-top:9px;max-width:none}
+html:not(.pin) .doc dl{grid-template-columns:124px 1fr;padding:6px 16px 0}
+html:not(.pin) .doc dt,html:not(.pin) .doc dd{padding:5px 0;hyphens:auto;min-width:0}
+html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
+.ad{margin:12px 16px 0;padding:16px;background:var(--green);color:#fff;border-radius:6px}.ad b{font:700 19px/1.25 Archivo,sans-serif}.ad p{color:var(--onm);margin:6px 0 14px}.ad span{display:inline-block;background:#fff;color:var(--ink);font-weight:600;padding:8px 14px;border-radius:4px}
+.sel li{display:flex;justify-content:space-between;align-items:center;gap:12px}.sel em{font-style:normal;font-weight:600;font-size:14px;white-space:nowrap;padding:4px 9px;border-radius:3px;background:#E6E9EC;color:#3F474F}.sel .yes em{background:var(--orange);color:#fff}
+
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
 @media(max-width:959px){
  nav a:not(.btn){display:none}
@@ -162,7 +186,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .why,.stage,.scene.flip .stage,.two,.fit,.about,.faq{grid-template-columns:minmax(0,1fr);gap:44px}
  .scene.flip .txt{order:0}.flow{grid-template-columns:1fr 1fr}
  .about img{max-width:340px}
- .pile{height:632px}.doc{height:470px;font-size:16.5px;hyphens:auto}.doc header,.doc dl,.doc ul{padding-left:18px;padding-right:18px}.doc>p{padding:0 18px}.doc dl{grid-template-columns:1fr;padding-top:8px}.doc dt{padding:9px 0 0;font-size:15px}.doc dd{padding:0 0 3px}
  .shade{background:linear-gradient(180deg,rgba(13,28,20,.9) 0%,rgba(13,28,20,.93) 70%,rgba(13,28,20,.6) 100%)}
 }
 @media(max-width:600px){
@@ -174,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  .bar.show{transform:none;visibility:visible}.bar .btn{display:block;text-align:center;padding:15px}
  footer{padding-bottom:100px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}html:not(.pin) .doc,html:not(.pin) .doc+.doc{position:relative;top:auto;margin:0 0 16px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viel Aufwand habe ich damit?","acceptedAnswer":{"@type":"Answer","text":"Sie erklären mir Ihre Leistung, Ihre Wunschkunden oder die offene Stelle und geben Liste, Texte und Anzeigen frei. Danach führen Sie die Gespräche. Recherche, Ansprache, Anzeigen und Vorqualifizierung liegen bei mir."}},{"@type":"Question","name":"Wann geht es los?","acceptedAnswer":{"@type":"Answer","text":"Die erste Kampagne geht 14 Tage nach dem Auftaktgespräch raus. Wann daraus Gespräche oder Bewerbungen werden, hängt von Zielgruppe, Region und Angebot ab."}},{"@type":"Question","name":"Was kostet das?","acceptedAnswer":{"@type":"Answer","text":"Die Zusammenarbeit läuft zunächst über drei Monate. Den Preis nenne ich Ihnen im Erstgespräch, sobald klar ist, was Ihr Betrieb braucht."}},{"@type":"Question","name":"Unser CRM ist schlecht gepflegt. Geht das trotzdem?","acceptedAnswer":{"@type":"Answer","text":"Ja. Für neue Zielunternehmen brauche ich Ihr CRM nicht."}},{"@type":"Question","name":"Was unterscheidet Sie von einer Agentur?","acceptedAnswer":{"@type":"Answer","text":"Ich komme aus der Technik, schreibe so, wie Techniker reden, und bin Ihr direkter Ansprechpartner. Kein Kundenbetreuer dazwischen."}}]}</script>
@@ -210,10 +233,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <section class="scene" id="auftraege" style="--n:4" data-n="4"><div class="wrap"><div class="stage">
  <div class="txt"><h2>Anfragen, mit denen Sie planen können.</h2><ol class="steps"><li data-s="0"><span class="n">1</span><div><h3>Wunschkunden festlegen</h3><div class="d"><p>Branche, Größe, Region und wer bei denen entscheidet.</p></div></div></li><li data-s="1"><span class="n">2</span><div><h3>Zielliste aufbauen</h3><div class="d"><p>Firmen und Entscheider, die zu Ihrer Leistung passen. Sie geben die Liste frei.</p></div></div></li><li data-s="2"><span class="n">3</span><div><h3>Persönlich anschreiben</h3><div class="d"><p>Mit Bezug zum jeweiligen Betrieb, technisch korrekt, in mehreren Schritten.</p></div></div></li><li data-s="3"><span class="n">4</span><div><h3>Übergabe an Sie</h3><div class="d"><p>Firmen mit Interesse übergebe ich Ihnen mit Ansprechpartner, Bedarf und bisherigem Verlauf. Sie führen das Gespräch und schreiben das Angebot.</p></div></div></li></ol><a class="btn " href="https://calendly.com/kai-automate-systems/potentialanalyse" target="_blank" rel="noopener">Kostenloses Erstgespräch</a></div>
  <div class="vis pile" data-step="3">
-  <article class="doc"><header><b>Wunschkunde</b><span>Beispiel</span></header><dl><dt>Branche</dt><dd>Maschinenbau, Verpackung und Fördertechnik</dd><dt>Region</dt><dd>Baden-Württemberg und Bayern</dd><dt>Ansprechpartner</dt><dd>Leitung Einkauf oder Technik</dd><dt>Bedarf</dt><dd>Schweißbaugruppen in kleinen und mittleren Serien</dd></dl></article>
-  <article class="doc"><header><b>Zielliste</b><span>Beispiel</span></header><ul><li><b>Hersteller von Verpackungsmaschinen</b><span>Leitung Einkauf</span></li><li><b>Fördertechnik-Hersteller</b><span>Technische Leitung</span></li><li><b>Hersteller von Abfüllanlagen</b><span>Leitung Einkauf</span></li><li class="out"><b>Händler für Gebrauchtmaschinen</b><span>Gestrichen: keine Fertigung</span></li></ul></article>
-  <article class="doc"><header><b>Anschreiben</b><span>Beispiel</span></header><p class="sub">Betreff: kurze Frage</p><p>Hallo Frau Berger,</p><p>ich hab mir Ihren neuen Kartonierer angeschaut, bei dem der Formatwechsel ganz ohne Werkzeug geht. Das ist mir direkt hängen geblieben.</p><p>Deswegen war ich so frei und habe skizziert, wie das Maschinengestell dafür einbaufertig bei Ihnen ankommt: geschweißt, bearbeitet und lackiert …</p></article>
-  <article class="doc"><header><b>Übergabe an Sie</b><span>Beispiel</span></header><dl><dt>Firma</dt><dd>Hersteller von Verpackungsmaschinen</dd><dt>Kontakt</dt><dd>Leitung Einkauf, mit Name und Mailadresse</dd><dt>Bedarf</dt><dd>Zweiter Lieferant für Schweißbaugruppen</dd><dt>Verlauf</dt><dd>Hat auf das zweite Anschreiben geantwortet und will Referenzteile sehen</dd></dl><p class="next">Ihr nächster Schritt: Gespräch führen</p></article>
+  <article class="doc"><header><i>1</i><b>Wunschkunde</b><span>Beispiel</span></header><p class="cap">Branche, Größe, Region und wer bei denen entscheidet.</p><dl><dt>Branche</dt><dd>Maschinenbau, Verpackung und Fördertechnik</dd><dt>Region</dt><dd>Baden-Württemberg und Bayern</dd><dt>Ansprechpartner</dt><dd>Leitung Einkauf oder Technik</dd><dt>Bedarf</dt><dd>Schweißbaugruppen in kleinen und mittleren Serien</dd></dl></article>
+  <article class="doc"><header><i>2</i><b>Zielliste</b><span>Beispiel</span></header><p class="cap">Firmen und Entscheider, die zu Ihrer Leistung passen. Sie geben die Liste frei.</p><ul><li><b>Hersteller von Verpackungsmaschinen</b><span>Leitung Einkauf</span></li><li><b>Fördertechnik-Hersteller</b><span>Technische Leitung</span></li><li><b>Hersteller von Abfüllanlagen</b><span>Leitung Einkauf</span></li><li class="out"><b>Händler für Gebrauchtmaschinen</b><span>Gestrichen: keine Fertigung</span></li></ul></article>
+  <article class="doc"><header><i>3</i><b>Anschreiben</b><span>Beispiel</span></header><p class="cap">Mit Bezug zum jeweiligen Betrieb, technisch korrekt, in mehreren Schritten.</p><p class="sub">Betreff: kurze Frage</p><p>Hallo Frau Berger,</p><p>ich hab mir Ihren neuen Kartonierer angeschaut, bei dem der Formatwechsel ganz ohne Werkzeug geht. Das ist mir direkt hängen geblieben.</p><p>Deswegen war ich so frei und habe skizziert, wie das Maschinengestell dafür einbaufertig bei Ihnen ankommt: geschweißt, bearbeitet und lackiert …</p></article>
+  <article class="doc"><header><i>4</i><b>Übergabe an Sie</b><span>Beispiel</span></header><p class="cap">Firmen mit Interesse übergebe ich Ihnen mit Ansprechpartner, Bedarf und bisherigem Verlauf. Sie führen das Gespräch und schreiben das Angebot.</p><dl><dt>Firma</dt><dd>Hersteller von Verpackungsmaschinen</dd><dt>Kontakt</dt><dd>Leitung Einkauf, mit Name und Mailadresse</dd><dt>Bedarf</dt><dd>Zweiter Lieferant für Schweißbaugruppen</dd><dt>Verlauf</dt><dd>Hat auf das zweite Anschreiben geantwortet und will Referenzteile sehen</dd></dl><p class="next">Ihr nächster Schritt: Gespräch führen</p></article>
  </div>
 </div></div></section>
 
@@ -227,6 +250,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="sheet c1"><small>Bewerbung</small><b>Quereinsteiger</b><p>Keine Elektroausbildung</p><span class="state">Passt nicht</span></div>
   <div class="sheet c0 ok"><small>Bewerbung</small><b>6 Jahre Erfahrung</b><p>Führerschein B, 25 km entfernt</p><span class="state">Passt</span></div>
   <span class="ex">Beispiel</span>
+ </div>
+ <div class="pile mob">
+  <article class="doc"><header><i>1</i><b>Stelle</b><span>Beispiel</span></header><p class="cap">Was die Person können muss und was für Ihren Betrieb spricht.</p><dl><dt>Gesucht</dt><dd>Elektroniker für Betriebstechnik</dd><dt>Umfang</dt><dd>Vollzeit, unbefristet</dd><dt>Muss</dt><dd>Elektroausbildung, Führerschein B</dd><dt>Umkreis</dt><dd>Bis 40 km</dd></dl></article>
+  <article class="doc"><header><i>2</i><b>Anzeige</b><span>Beispiel</span></header><p class="cap">Auf Facebook und Instagram, auch für Leute, die gar nicht aktiv suchen.</p><div class="ad"><b>Elektroniker für Betriebstechnik gesucht</b><p>Vollzeit, unbefristet. Bewerben in wenigen Minuten, ohne Lebenslauf.</p><span>Kurz bewerben</span></div></article>
+  <article class="doc"><header><i>3</i><b>Kurzbewerbung</b><span>Beispiel</span></header><p class="cap">Ohne Anschreiben und Lebenslauf. Niedrige Hürde für Leute aus Werkstatt und Baustelle.</p><dl><dt>Ausbildung</dt><dd>Elektroniker</dd><dt>Erfahrung</dt><dd>6 Jahre</dd><dt>Führerschein</dt><dd>Klasse B</dd><dt>Wohnort</dt><dd>25 km entfernt</dd></dl></article>
+  <article class="doc"><header><i>4</i><b>Vorauswahl</b><span>Beispiel</span></header><p class="cap">Ich prüfe Ausbildung, Erfahrung, Wohnort und Führerschein.</p><ul class="sel"><li class=""><div><b>Frisch ausgelernt</b><span>Sucht Teilzeit, Stelle ist Vollzeit</span></div><em>Passt nicht</em></li><li class=""><div><b>3 Jahre Erfahrung</b><span>120 km entfernt, kein Umzug</span></div><em>Passt nicht</em></li><li class=""><div><b>Quereinsteiger</b><span>Keine Elektroausbildung</span></div><em>Passt nicht</em></li><li class="yes"><div><b>6 Jahre Erfahrung</b><span>Führerschein B, 25 km entfernt</span></div><em>Passt</em></li></ul></article>
+  <article class="doc"><header><i>5</i><b>Übergabe an Sie</b><span>Beispiel</span></header><p class="cap">Sie laden nur die Passenden zum Gespräch ein.</p><dl><dt>Stelle</dt><dd>Elektroniker für Betriebstechnik</dd><dt>Erfahrung</dt><dd>6 Jahre</dd><dt>Wohnort</dt><dd>25 km entfernt</dd><dt>Prüfung</dt><dd>Alle Anforderungen erfüllt</dd></dl><p class="next">Ihr nächster Schritt: zum Gespräch einladen</p></article>
  </div>
 </div></div></section>
 
@@ -287,20 +317,32 @@ const MEDIA={video:'',poster:'assets/hero/halle.webp',back:'',portrait:''};
    new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause()).observe($('#hero'))}}
 
  const hero=$('#hero'),layers=$$('.layer'),bar=$('#bar');
- const scenes=$$('.scene').map(el=>({el,n:+el.dataset.n,li:$$('.steps li',el),deck:$('.deck',el),pile:$('.pile',el),p:0,step:-1}));
+ const scenes=$$('.scene').map(el=>({el,n:+el.dataset.n,li:$$('.steps li',el),deck:$('.deck',el),pile:$('.pile:not(.mob)',el),p:0,step:-1}));
  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
  let y=scrollY,raf=0;
- function mode(){document.documentElement.classList.toggle('pin',room.matches&&!calm.matches);scenes.forEach(s=>s.step=-1);kick()}
+ function mode(){document.documentElement.classList.toggle('pin',room.matches&&!calm.matches);scenes.forEach(s=>s.step=-1);fit();kick()}
+ // Handy: gleiche Blatthoehe; passt der Stapel nicht auf den Schirm, enger stapeln, sonst untereinander
+ let fw=0;
+ function fit(force){
+  if(document.documentElement.classList.contains('pin')){fw=0;return}
+  if(force!==true&&innerWidth===fw)return;fw=innerWidth;
+  const frei=innerHeight-78-(innerWidth<=600?76:12);
+  $$('.pile').forEach(p=>{const d=$$('.doc',p),n=d.length-1;p.classList.toggle('flat',false);p.style.setProperty('--o','46px');p.style.setProperty('--dh','0px');
+   const h=Math.ceil(Math.max(...d.map(e=>e.offsetHeight)));p.style.setProperty('--dh',h+'px');
+   if(h+n*46>frei){if(h+n*8<=frei)p.style.setProperty('--o','8px');else p.classList.add('flat')}});
+ }
+ if(document.fonts)document.fonts.ready.then(()=>fit(true));
  function draw(){
   raf=0;const target=scrollY,pin=document.documentElement.classList.contains('pin'),vh=innerHeight;
-  y+=(target-y)*.18;if(Math.abs(target-y)<.4||calm.matches)y=target;
+  y+=(target-y)*.18;if(Math.abs(target-y)<.4||!pin)y=target;
   const off=y-target; // Nachlauf: weiche Bewegung, Seite selbst scrollt nativ
-  if(!calm.matches&&target<vh*1.3){const k=pin?1:.35;layers.forEach(l=>l.style.transform='translate3d(0,'+(-y*l.dataset.v*k).toFixed(1)+'px,0) scale('+(1+y*l.dataset.v*k*.0005).toFixed(4)+')');}
-  scenes.forEach(s=>{const r=s.el.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)return;
+  if(!pin)layers.forEach(l=>l.style.transform='');
+  else if(target<vh*1.3){const k=1;layers.forEach(l=>l.style.transform='translate3d(0,'+(-y*l.dataset.v*k).toFixed(1)+'px,0) scale('+(1+y*l.dataset.v*k*.0005).toFixed(4)+')');}
+  if(pin)scenes.forEach(s=>{const r=s.el.getBoundingClientRect();if(r.bottom<-vh||r.top>vh*2)return;
    const top=r.top-off;
-   let p=pin?clamp((68-top)/(r.height-vh)):calm.matches?1:clamp((vh*.75-(s.deck||s.el.querySelector('.vis')).getBoundingClientRect().top)/(vh*.6));
+   const p=clamp((68-top)/(r.height-vh));
    const st=Math.min(s.n-1,Math.floor(p*s.n*.999));
-   if(st!==s.step){s.step=st;s.li.forEach((l,i)=>{l.classList.toggle('on',i===st);l.classList.toggle('past',i<st)});if(s.pile)s.pile.dataset.step=calm.matches?3:st;if(s.deck)s.deck.dataset.step=pin?st:Math.max(2,st===4?3:st)}
+   if(st!==s.step){s.step=st;s.li.forEach((l,i)=>{l.classList.toggle('on',i===st);l.classList.toggle('past',i<st)});if(s.pile)s.pile.dataset.step=st;if(s.deck)s.deck.dataset.step=st}
   });
   bar.classList.toggle('show',target>vh*.8);
   if(y!==target)kick();
