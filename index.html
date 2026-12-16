@@ -131,6 +131,21 @@ nav .btn{padding:11px 18px;font-size:15px}
 .board em{font-style:normal;font-weight:600;font-size:15px;color:var(--green);white-space:nowrap}
 
 /* Ablauf */
+/* Kundenbeispiel */
+.case{background:var(--green-d);color:#fff}
+.ctop{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.case figure{background:rgba(255,255,255,.07);border-radius:6px;padding:34px 36px}
+.case blockquote{font:600 clamp(20px,1.75vw,25px)/1.42 Archivo,sans-serif;letter-spacing:-.01em}
+.case figcaption{margin-top:22px;color:var(--onm);font-size:16.5px}.case figcaption b{display:block;color:#fff;font-size:18px}
+.case h2{max-width:20ch}.case .lead{color:#D6DFDA;max-width:60ch}
+.case .tag{color:var(--soft);font-weight:600;margin-bottom:14px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px}
+.res article{border-top:3px solid var(--soft);padding-top:22px}
+.res .num{display:flex;align-items:center;gap:18px;margin:12px 0 14px}
+.res .num b{font:800 clamp(72px,8vw,112px)/.9 Archivo,sans-serif;letter-spacing:-.04em}
+.res .num span{font-weight:600;line-height:1.35}
+.res article>p:last-child{color:#D6DFDA;max-width:46ch}
+.case .note{color:var(--onm);font-size:16px;margin-top:44px}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
 .flow li{border-top:3px solid var(--green);padding-top:20px}
 .flow small{color:var(--orange);font-weight:600;font-size:16px}.flow p{color:var(--muted);margin-top:6px;font-size:17px}
@@ -187,11 +202,13 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
  nav a:not(.btn){display:none}
  .sec{padding:80px 0}.scene{padding:80px 0}
  .why,.stage,.scene.flip .stage,.two,.fit,.about,.faq{grid-template-columns:minmax(0,1fr);gap:44px}
+ .res{gap:32px}.ctop{grid-template-columns:minmax(0,1fr);gap:36px}.case figure{padding:26px 24px}
  .scene.flip .txt{order:0}.flow{grid-template-columns:1fr 1fr}
  .about img{max-width:340px}
  .shade{background:linear-gradient(180deg,rgba(13,28,20,.9) 0%,rgba(13,28,20,.93) 70%,rgba(13,28,20,.6) 100%)}
 }
 @media(max-width:600px){
+ .res{grid-template-columns:1fr;gap:40px;margin-top:40px}
  .hero{height:auto;min-height:calc(100svh - var(--h));padding:44px 0 96px}
  .lead{font-size:18.5px}.flow{grid-template-columns:1fr}
  .deck{height:450px}.sheet{padding:18px}
@@ -273,6 +290,18 @@ html:not(.pin) .doc ul{padding:4px 16px 0}html:not(.pin) .doc li{padding:7px 0}
   <li><div><small>Neukunde</small><b>Fördertechnik-Hersteller, 60 Mitarbeiter</b><p>Neue Montagelinie geplant, Bedarf an Steuerungsbau</p></div><em>Übergeben</em></li>
   <li class="f"><div><small>Bewerbung</small><b>Servicetechniker Außendienst</b><p>Aktuell angestellt, wechselbereit ab Q2</p></div><em>Übergeben</em></li>
  </ul></div>
+</div></section>
+
+<section class="sec case" id="praxis"><div class="wrap">
+ <div class="ctop">
+  <div class="rv"><p class="tag">Aus der Praxis: Schmierer GmbH</p><h2>16 Interessenten aus zwei Kampagnen.</h2><p class="lead">Die Schmierer GmbH aus Groß-Gerau baut mit rund 15 Mitarbeitern Manometer und Industriethermometer. Aufträge kamen vorher vor allem von Bestandskunden und über Messen.</p></div>
+  <figure class="rv"><blockquote>„Es hat sich sehr gelohnt für uns. Gut, dass man jemanden wie dich hat, der das einfach aufgesetzt hat. Sonst hätte es viel mehr Stunden gebraucht.“</blockquote><figcaption><b>Julian Schmierer</b>Geschäftsführer, Schmierer GmbH</figcaption></figure>
+ </div>
+ <div class="res">
+  <article class="rv"><h3>Termine auf der Messe ADIPEC</h3><p class="num"><b>8</b><span>Interessenten<br>in rund 4 Wochen</span></p><p>Passende Firmen vorab persönlich angeschrieben und an den Stand eingeladen. Daraus laufen Gespräche mit einem möglichen Vertriebspartner aus Indien.</p></article>
+  <article class="rv"><h3>Neue Kunden in den USA</h3><p class="num"><b>8</b><span>Interessenten<br>in rund 4 Wochen</span></p><p>Aufhänger war ein Online-Konfigurator, mit dem Kunden ihr Gerät zusammenstellen und direkt anfragen. Mit einem Hersteller ist ein Termin vereinbart.</p></article>
+ </div>
+ <p class="note rv">Stand Dezember 2026</p>
 </div></section>
 
 <section class="sec w" id="ablauf"><div class="wrap">
